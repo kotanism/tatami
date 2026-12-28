@@ -154,7 +154,7 @@ function draw() {
   for (const [k, t] of [['asia', 'アジア'], ['europe', '欧米・北欧'], ['east_eu', '東欧・ロシア'], ['mideast', '中東']]) group(t, rest.filter((l) => l.cat === k));
 }
 $('q').oninput = draw; draw(); preload();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 </script>
 </body>
 </html>

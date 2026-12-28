@@ -915,7 +915,7 @@
 
     const want = new URLSearchParams(location.search).get('q');
     if (want) {
-      const m = MINOR_PRESETS.find(p => p.name.includes(want) || p.code === want.toLowerCase());
+      const m = MINOR_PRESETS.find(p => p.code === want.toLowerCase()) || MINOR_PRESETS.find(p => p.name.toLowerCase().startsWith(want.toLowerCase()) || p.name.toLowerCase().includes('(' + want.toLowerCase()));
       if (m) minorSelect.value = m.code;
     }
   </script>

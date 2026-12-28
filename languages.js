@@ -1,5 +1,5 @@
 // PDFや画面を変更したら VERSION の数字を必ず増やす（各端末が新しい版を取り込む合図になります）
-self.TATAMI_VERSION = '3.0.0';
+self.TATAMI_VERSION = '3.0.1';
 // 言語を増やすとき：pdfs/tatami_<code>.pdf を置き、ここに1行足す
 self.TATAMI_LANGS = [
   {"code": "en", "native": "English", "jaName": "英語", "region": "International", "flag": "🇬🇧", "cat": "europe"},

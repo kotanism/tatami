@@ -542,7 +542,7 @@
     <!-- ==================== TAB 2: ON-THE-FLY TRANSLATOR ==================== -->
     <section id="panelGen">
       <div class="gen-box">
-        <p class="gen-desc">一覧にない言語を英語版から機械翻訳して印刷します（要インターネット、10〜30秒）。訳文は未校正です。無料翻訳のため1日1〜2言語が目安で、一度作った言語はこの端末に保存されます。</p>
+        <p class="gen-desc">一覧にない言語を英語版から機械翻訳して印刷します（要インターネット、10秒前後）。訳文は未校正です。無料翻訳のため1日1〜2言語が目安で、一度作った言語はこの端末に保存されます。</p>
 
         <div class="field-row">
           <select id="minorSelect">
@@ -809,9 +809,11 @@
 
     async function translateViaMyMemory(targetCode, texts) {
       // Batch short fields safely under MyMemory 500-char per request limit
-      const out = [];
-      for (let i = 0; i < texts.length; i++) {
-        setStatus('info', `翻訳中... (${i + 1} / ${texts.length})`);
+      const out = new Array(texts.length);
+      let next = 0, done = 0;
+      const worker = async () => {
+      while (next < texts.length) {
+        const i = next++;
         const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(texts[i])}&langpair=en|${encodeURIComponent(targetCode)}`;
         const res = await fetch(url);
         if (!res.ok) { const e = new Error('HTTP ' + res.status); e.quota = res.status === 429; throw e; }
@@ -823,8 +825,11 @@
           e.quota = Number(json && json.responseStatus) === 429 || /MYMEMORY WARNING/i.test(translated || '');
           throw e;
         }
-        out.push(translated);
+        out[i] = translated;
+        setStatus('info', `翻訳中... (${++done} / ${texts.length})`);
       }
+      };
+      await Promise.all([worker(), worker(), worker(), worker(), worker()]);
       return out;
     }
 

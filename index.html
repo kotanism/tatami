@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>畳のご案内 印刷</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="畳のご案内">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#F6F5EF;--olive:#3D4B2C;--sage:#8A9A6E;--soft:#ECEFE4;--line:#D5DCC9;--ink:#2E312A;--muted:#5F6756;--pin:#A86F14}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;line-height:1.4;
+ padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(96px,calc(80px + env(safe-area-inset-bottom))) max(14px,env(safe-area-inset-left))}
+main{max-width:900px;margin:0 auto}
+h1{font-size:1.2rem;color:var(--olive);margin:4px 0 2px}
+.sub{margin:0 0 12px;font-size:.85rem;color:var(--muted)}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;padding-top:max(8px,env(safe-area-inset-top))}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+h2{font-size:.85rem;color:var(--muted);margin:16px 2px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,46%),1fr));gap:9px}
+.card{position:relative;display:flex;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.go{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:66px;padding:9px 36px 9px 10px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.go:active{background:var(--soft)}
+.flag{font-size:1.45rem;line-height:1}
+.n{display:block;font-weight:700;color:var(--olive);font-size:.95rem;line-height:1.2}
+.j{display:block;font-size:.78rem;color:var(--muted);margin-top:2px;word-break:auto-phrase}
+.pin{position:absolute;right:0;top:0;width:38px;height:100%;border:0;background:none;font-size:1.25rem;color:#9AA38C;cursor:pointer}
+.pin[aria-pressed=true]{color:var(--pin)}
+:is(button,a,input,summary):focus-visible{outline:3px solid var(--sage);outline-offset:-2px}
+.more{display:block;margin:20px 0 0;padding:13px 14px;border:1.5px dashed var(--sage);border-radius:12px;color:var(--olive);font-weight:700;font-size:.9rem;text-decoration:none;text-align:center}
+details{margin-top:12px;font-size:.85rem;color:var(--muted)}summary{color:var(--olive);font-weight:700;padding:10px 2px;cursor:pointer}
+details li{margin-bottom:6px}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--olive);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;font-size:.9rem}
+#bar[hidden]{display:none}
+#bar button,#bar a{font:inherit;font-weight:700;background:#fff;color:var(--olive);border:0;border-radius:10px;padding:10px 14px;text-decoration:none;white-space:nowrap;cursor:pointer}
+#bar .x{background:none;color:#fff;padding:10px 6px}
+iframe{position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>畳のご案内 印刷</h1>
+  <p class="sub" id="how"></p>
+  <div class="search"><input id="q" type="search" placeholder="言語をさがす（英語、台湾、English…）" aria-label="言語をさがす" autocomplete="off"></div>
+  <div id="list"></div>
+  <a class="more" id="more" href="other.html">一覧にない言語を自動翻訳でつくる</a>
+  <details>
+    <summary>使い方とホーム画面への追加</summary>
+    <ul>
+      <li>iPhone・iPad：言語をタップ →「プリント」→ 用紙A4で「プリント」。メニューに「プリント」が見えないときは下へスクロールします。一番下の「アクションを編集」でよく使う項目に入れると上に出ます。</li>
+      <li>パソコン：言語をクリックすると印刷画面が開きます。用紙A4、余白なし（または既定）、倍率100%。</li>
+      <li>ホーム画面に追加：Safariの共有ボタン →「ホーム画面に追加」。</li>
+      <li>☆を押すと「よく使う言語」に入ります（端末ごとに保存）。</li>
+    </ul>
+  </details>
+</main>
+<div id="bar" role="status" hidden></div>
+<script src="languages.js"></script>
+<script>
+const LANGS = self.TATAMI_LANGS, $ = (id) => document.getElementById(id);
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(navigator.userAgent);
+$('how').textContent = isIOS ? '言語をタップ →「プリント」を選ぶだけです' : isAndroid ? '言語をタップするとPDFが開きます' : '言語をクリックすると印刷画面が開きます';
+
+/* よく使う言語 */
+const PIN_KEY = 'tatami_pinned_langs_v2';
+let pins = ['en', 'ja', 'ko', 'zh-tw', 'fr', 'de'];
+try { const p = JSON.parse(localStorage.getItem(PIN_KEY)); if (Array.isArray(p)) pins = p; } catch (e) {}
+
+/* PDFの先読み：タップした瞬間に渡せるよう、手元に持っておく */
+const url = (l) => `pdfs/tatami_${l.code}.pdf`;
+const ready = new Map(), loading = new Map();
+function load(l) {
+  if (ready.has(l.code)) return Promise.resolve(ready.get(l.code));
+  if (!loading.has(l.code)) loading.set(l.code, fetch(url(l))
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then((b) => { const f = new File([b], `畳のご案内_${l.jaName}.pdf`, { type: 'application/pdf' }); ready.set(l.code, f); return f; })
+    .finally(() => loading.delete(l.code)));
+  return loading.get(l.code);
+}
+async function preload() {
+  const queue = [...LANGS].sort((a, b) => pins.includes(b.code) - pins.includes(a.code));
+  await Promise.all([0, 1, 2].map(async () => { while (queue.length) await load(queue.shift()).catch(() => {}); }));
+}
+
+/* 印刷 */
+let barTimer;
+function bar(msg, l, retry) {
+  const b = $('bar'); clearTimeout(barTimer); b.textContent = '';
+  if (!msg) { b.hidden = true; return; }
+  b.append(Object.assign(document.createElement('span'), { textContent: msg }));
+  if (retry) b.append(Object.assign(document.createElement('button'), { textContent: '印刷する', onclick: () => print(l) }));
+  if (l) b.append(Object.assign(document.createElement('a'), { textContent: 'PDFを開く', href: url(l), target: '_blank', rel: 'noopener' }));
+  if (l) b.append(Object.assign(document.createElement('button'), { textContent: '閉じる', className: 'x', onclick: () => bar() }));
+  b.hidden = false;
+  if (l && !retry) barTimer = setTimeout(() => bar(), 15000);
+}
+async function print(l) {
+  if (isAndroid) { window.open(url(l), '_blank'); return; }
+  let f = ready.get(l.code);
+  if (!f) {
+    bar(`${l.jaName}を準備しています…`);
+    try { f = await load(l); } catch (e) { bar('読み込めませんでした。通信状況を確認してください。', l, true); return; }
+  }
+  if (!isIOS) { printFrame(f); bar(`${l.jaName}の印刷画面を開いています`, l); return; }
+  if (!(navigator.canShare && navigator.canShare({ files: [f] }))) { window.open(url(l), '_blank'); return; }
+  try { bar(); await navigator.share({ files: [f] }); }
+  catch (e) { if (e.name !== 'AbortError') bar(`${l.jaName}の準備ができました`, l, true); }
+}
+let frame, frameUrl;
+function printFrame(f) {
+  if (frame) { frame.remove(); URL.revokeObjectURL(frameUrl); }
+  frame = document.createElement('iframe'); frameUrl = URL.createObjectURL(f);
+  frame.title = '印刷用'; frame.src = frameUrl;
+  frame.onload = () => { try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) { window.open(frameUrl, '_blank'); } };
+  document.body.append(frame);
+}
+
+/* 一覧 */
+function card(l) {
+  const c = document.createElement('div'); c.className = 'card';
+  const go = document.createElement('button'); go.className = 'go'; go.type = 'button';
+  const fl = Object.assign(document.createElement('span'), { className: 'flag', textContent: l.flag }); fl.ariaHidden = 'true';
+  const t = document.createElement('span');
+  t.append(Object.assign(document.createElement('span'), { className: 'n', textContent: l.native }), Object.assign(document.createElement('span'), { className: 'j', textContent: l.jaName.replace('・台湾/香港', '').replace('（タガログ語）', '') }));
+  go.append(fl, t); go.onclick = () => print(l);
+  const on = pins.includes(l.code);
+  const p = Object.assign(document.createElement('button'), { className: 'pin', type: 'button', textContent: on ? '★' : '☆', ariaLabel: `${l.jaName}をよく使う言語に入れる`, ariaPressed: String(on) });
+  p.onclick = () => { pins = on ? pins.filter((x) => x !== l.code) : [...pins, l.code]; try { localStorage.setItem(PIN_KEY, JSON.stringify(pins)); } catch (e) {} draw(); };
+  c.append(go, p); return c;
+}
+function group(title, ls) {
+  if (!ls.length) return;
+  const g = document.createElement('div'); g.className = 'grid'; g.append(...ls.map(card));
+  $('list').append(Object.assign(document.createElement('h2'), { textContent: title }), g);
+}
+const NAMES = new Intl.DisplayNames(['en'], { type: 'language' });
+function draw() {
+  const q = $('q').value.trim().toLowerCase(); $('list').textContent = '';
+  $('more').href = 'other.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+  if (q) {
+    const hit = LANGS.filter((l) => [l.native, l.jaName, l.region, l.code, NAMES.of(l.code)].join(' ').toLowerCase().includes(q));
+    group(hit.length ? '検索結果' : '', hit);
+    if (!hit.length) $('list').append(Object.assign(document.createElement('p'), { textContent: '一覧にはありません。英語版を使うか、下のボタンから自動翻訳でつくれます。' }));
+    return;
+  }
+  group('よく使う言語', pins.map((c) => LANGS.find((l) => l.code === c)).filter(Boolean));
+  const rest = LANGS.filter((l) => !pins.includes(l.code));
+  for (const [k, t] of [['asia', 'アジア'], ['europe', '欧米・北欧'], ['east_eu', '東欧・ロシア'], ['mideast', '中東']]) group(t, rest.filter((l) => l.cat === k));
+}
+$('q').oninput = draw; draw(); preload();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

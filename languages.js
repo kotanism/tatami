@@ -1,0 +1,38 @@
+// PDFや画面を変更したら VERSION の数字を必ず増やす（各端末が新しい版を取り込む合図になります）
+self.TATAMI_VERSION = '3.0.0';
+// 言語を増やすとき：pdfs/tatami_<code>.pdf を置き、ここに1行足す
+self.TATAMI_LANGS = [
+  {"code": "en", "native": "English", "jaName": "英語", "region": "International", "flag": "🇬🇧", "cat": "europe"},
+  {"code": "ja", "native": "日本語", "jaName": "日本語", "region": "日本", "flag": "🇯🇵", "cat": "asia"},
+  {"code": "ko", "native": "한국어", "jaName": "韓国語", "region": "한국", "flag": "🇰🇷", "cat": "asia"},
+  {"code": "zh-tw", "native": "繁體中文", "jaName": "中国語（繁体字・台湾/香港）", "region": "台灣・香港", "flag": "🇹🇼", "cat": "asia"},
+  {"code": "zh-cn", "native": "简体中文", "jaName": "中国語（簡体字）", "region": "中国大陆", "flag": "🇨🇳", "cat": "asia"},
+  {"code": "th", "native": "ภาษาไทย", "jaName": "タイ語", "region": "ประเทศไทย", "flag": "🇹🇭", "cat": "asia"},
+  {"code": "vi", "native": "Tiếng Việt", "jaName": "ベトナム語", "region": "Việt Nam", "flag": "🇻🇳", "cat": "asia"},
+  {"code": "id", "native": "Bahasa Indonesia", "jaName": "インドネシア語", "region": "Indonesia", "flag": "🇮🇩", "cat": "asia"},
+  {"code": "ms", "native": "Bahasa Melayu", "jaName": "マレー語", "region": "Malaysia / Singapore / Brunei", "flag": "🇲🇾", "cat": "asia"},
+  {"code": "tl", "native": "Filipino (Tagalog)", "jaName": "フィリピン語（タガログ語）", "region": "Pilipinas", "flag": "🇵🇭", "cat": "asia"},
+  {"code": "hi", "native": "हिन्दी", "jaName": "ヒンディー語", "region": "भारत", "flag": "🇮🇳", "cat": "asia"},
+  {"code": "fr", "native": "Français", "jaName": "フランス語", "region": "France / Canada / Belgique", "flag": "🇫🇷", "cat": "europe"},
+  {"code": "de", "native": "Deutsch", "jaName": "ドイツ語", "region": "Deutschland / Österreich / Schweiz", "flag": "🇩🇪", "cat": "europe"},
+  {"code": "es", "native": "Español", "jaName": "スペイン語", "region": "España / Latinoamérica", "flag": "🇪🇸", "cat": "europe"},
+  {"code": "it", "native": "Italiano", "jaName": "イタリア語", "region": "Italia / Svizzera", "flag": "🇮🇹", "cat": "europe"},
+  {"code": "nl", "native": "Nederlands", "jaName": "オランダ語", "region": "Nederland / België", "flag": "🇳🇱", "cat": "europe"},
+  {"code": "pt", "native": "Português", "jaName": "ポルトガル語", "region": "Brasil / Portugal", "flag": "🇧🇷", "cat": "europe"},
+  {"code": "sv", "native": "Svenska", "jaName": "スウェーデン語", "region": "Sverige", "flag": "🇸🇪", "cat": "europe"},
+  {"code": "da", "native": "Dansk", "jaName": "デンマーク語", "region": "Danmark", "flag": "🇩🇰", "cat": "europe"},
+  {"code": "nb", "native": "Norsk", "jaName": "ノルウェー語", "region": "Norge", "flag": "🇳🇴", "cat": "europe"},
+  {"code": "fi", "native": "Suomi", "jaName": "フィンランド語", "region": "Suomi", "flag": "🇫🇮", "cat": "europe"},
+  {"code": "ru", "native": "Русский", "jaName": "ロシア語", "region": "Россия / СНГ", "flag": "🇷🇺", "cat": "east_eu"},
+  {"code": "ky", "native": "Кыргызча", "jaName": "キルギス語", "region": "Кыргызстан", "flag": "🇰🇬", "cat": "asia"},
+  {"code": "uk", "native": "Українська", "jaName": "ウクライナ語", "region": "Україна", "flag": "🇺🇦", "cat": "east_eu"},
+  {"code": "pl", "native": "Polski", "jaName": "ポーランド語", "region": "Polska", "flag": "🇵🇱", "cat": "east_eu"},
+  {"code": "cs", "native": "Čeština", "jaName": "チェコ語", "region": "Česko", "flag": "🇨🇿", "cat": "east_eu"},
+  {"code": "hu", "native": "Magyar", "jaName": "ハンガリー語", "region": "Magyarország", "flag": "🇭🇺", "cat": "east_eu"},
+  {"code": "ro", "native": "Română", "jaName": "ルーマニア語", "region": "România", "flag": "🇷🇴", "cat": "east_eu"},
+  {"code": "sr", "native": "Српски", "jaName": "セルビア語", "region": "Србија", "flag": "🇷🇸", "cat": "east_eu"},
+  {"code": "el", "native": "Ελληνικά", "jaName": "ギリシャ語", "region": "Ελλάδα / Κύπρος", "flag": "🇬🇷", "cat": "east_eu"},
+  {"code": "tr", "native": "Türkçe", "jaName": "トルコ語", "region": "Türkiye", "flag": "🇹🇷", "cat": "mideast"},
+  {"code": "ar", "native": "العربية", "jaName": "アラビア語", "region": "العالم العربي", "flag": "🇸🇦", "cat": "mideast"},
+  {"code": "he", "native": "עברית", "jaName": "ヘブライ語", "region": "ישראל", "flag": "🇮🇱", "cat": "mideast"}
+];
